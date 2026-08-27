@@ -548,6 +548,9 @@ router.get('/*', async (req, res, next) => {
           let pageFilename = WIKI.config.lang.namespacing ? `${pageArgs.locale}/${page.path}` : page.path
           pageFilename += page.contentType === 'markdown' ? '.md' : '.html'
 
+          // -> Short freshness window so revisits within a minute reuse the document
+          res.set('Cache-Control', 'private, max-age=60')
+
           // -> Render view
           res.render('page', {
             page,
