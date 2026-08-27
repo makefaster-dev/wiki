@@ -15,7 +15,7 @@ import Vuetify from 'vuetify/lib'
 import Velocity from 'velocity-animate'
 import Vuescroll from 'vuescroll/dist/vuescroll-native'
 import Hammer from 'hammerjs'
-import moment from 'moment-timezone'
+import moment from 'moment'
 import VueMoment from 'vue-moment'
 import store from './store'
 import Cookies from 'js-cookie'
@@ -42,6 +42,12 @@ window.boot = boot
 window.Hammer = Hammer
 
 moment.locale(siteConfig.lang)
+if (siteConfig.lang !== 'en') {
+  // Locale data is loaded on demand to keep it off the boot critical path
+  import(/* webpackChunkName: "moment-locales" */ 'moment/min/locales').then(() => {
+    moment.locale(siteConfig.lang)
+  })
+}
 
 store.commit('user/REFRESH_AUTH')
 
@@ -224,7 +230,10 @@ let bootstrap = () => {
         })
       }
       if ((store.get('user/timezone') || '').length > 0) {
-        this.$moment.tz.setDefault(store.get('user/timezone'))
+        // Timezone data is loaded on demand to keep it off the boot critical path
+        import(/* webpackChunkName: "moment-timezone" */ 'moment-timezone').then(() => {
+          this.$moment.tz.setDefault(store.get('user/timezone'))
+        })
       }
     }
   })
