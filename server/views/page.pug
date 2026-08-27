@@ -1,6 +1,20 @@
 extends master.pug
 
 block head
+  style(type='text/css').
+    #boot-shell{font-family:-apple-system,'Segoe UI',Arial,sans-serif;color:#424242}
+    #boot-shell .bs-appbar{height:64px;background:#1976d2}
+    #boot-shell .bs-pageheader{min-height:90px;background:#fafafa;padding:12px 16px;display:flex;flex-direction:column;justify-content:center}
+    #boot-shell .bs-title{font-size:1.6rem;font-weight:400;color:#212121;line-height:1.2}
+    #boot-shell .bs-desc{font-size:.8rem;color:#757575;margin-top:4px}
+    #boot-shell .bs-contents{padding:.5rem 0 50px 16px;font-size:1rem;font-weight:400;line-height:1.55;letter-spacing:.03125em;color:#424242}
+    #boot-shell .bs-contents h1,#boot-shell .bs-contents h2,#boot-shell .bs-contents h3{font-weight:400;margin:16px 0 8px}
+    #boot-shell .bs-contents p{margin:0 0 16px}
+    #boot-shell .bs-contents table{border-collapse:collapse}
+    #boot-shell .bs-contents td,#boot-shell .bs-contents th{padding:8px 12px;border:1px solid #e0e0e0}
+    #boot-shell .bs-contents blockquote{margin:0 0 16px;padding:8px 16px;border-left:4px solid #e0e0e0;color:#616161}
+    #boot-shell .bs-contents img{max-width:100%}
+    @media (min-width:600px){#boot-shell .bs-pageheader,#boot-shell .bs-contents{margin-left:256px}}
   if injectCode.css
     style(type='text/css')!= injectCode.css
   if injectCode.head
@@ -9,6 +23,15 @@ block head
     != comments.head
 
 block body
+  //- Static boot shell: paints the server-rendered content immediately,
+  //- removed by the page component once the app has rendered over it.
+  #boot-shell
+    .bs-appbar
+    .bs-pageheader
+      .bs-title= page.title
+      .bs-desc= page.description
+    .bs-contents
+      div!= page.render
   #root
     page(
       locale=page.localeCode

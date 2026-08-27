@@ -60,6 +60,7 @@ module.exports = async () => {
       res.sendStatus(404)
     }
   })
+  app.use('/_assets', mw.precompressed(path.join(WIKI.ROOTPATH, 'assets')))
   app.use('/_assets', express.static(path.join(WIKI.ROOTPATH, 'assets'), {
     index: false,
     maxAge: '7d'

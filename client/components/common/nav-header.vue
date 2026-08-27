@@ -239,8 +239,8 @@
     page-selector(mode='create', v-model='newPageModal', :open-handler='pageNewCreate', :locale='locale')
     page-selector(mode='move', v-model='movePageModal', :open-handler='pageMoveRename', :path='path', :locale='locale')
     page-selector(mode='create', v-model='duplicateOpts.modal', :open-handler='pageDuplicateHandle', :path='duplicateOpts.path', :locale='duplicateOpts.locale')
-    page-delete(v-model='deletePageModal', v-if='path && path.length')
-    page-convert(v-model='convertPageModal', v-if='path && path.length')
+    page-delete(v-model='deletePageModal', v-if='deletePageModal && path && path.length')
+    page-convert(v-model='convertPageModal', v-if='convertPageModal && path && path.length')
 
     .nav-header-dev(v-if='isDevMode')
       v-icon mdi-alert

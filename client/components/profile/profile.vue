@@ -350,6 +350,9 @@ import gql from 'graphql-tag'
 import _ from 'lodash'
 import Cookies from 'js-cookie'
 import validate from 'validate.js'
+// Ensures moment.tz is available when the user edits their timezone;
+// bundled here so timezone data stays off the boot critical path.
+import 'moment-timezone'
 
 import PasswordStrength from '../common/password-strength.vue'
 
