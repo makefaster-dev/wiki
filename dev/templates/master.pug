@@ -70,19 +70,22 @@ html(lang=siteConfig.lang)
       <% } %>
     <% } %>
 
-    //- JS
+    //- JS (runtime stays synchronous, entry chunks load without blocking the parser)
     <% for (var index in htmlWebpackPlugin.files.js) { %>
+      <% var scriptIsAsync = htmlWebpackPlugin.files.js[index].indexOf('runtime') === -1 %>
       <% if (htmlWebpackPlugin.files.jsIntegrity) { %>
     script(
       type='text/javascript'
       src='<%= htmlWebpackPlugin.files.js[index] %>'
       integrity=config.security.securitySRI ? '<%= htmlWebpackPlugin.files.jsIntegrity[index] %>' : false
       crossorigin='<%= webpackConfig.output.crossOriginLoading %>'
+      async=<%= scriptIsAsync %>
       )
       <% } else { %>
     script(
       type='text/javascript'
       src='<%= htmlWebpackPlugin.files.js[index] %>'
+      async=<%= scriptIsAsync %>
       )
       <% } %>
     <% } %>

@@ -606,6 +606,12 @@ export default {
     this.$store.set('page/mode', 'view')
   },
   mounted () {
+    // -> Remove the static boot shell now that the app has rendered
+    const bootShell = document.getElementById('boot-shell')
+    if (bootShell) {
+      bootShell.parentNode.removeChild(bootShell)
+    }
+
     if (this.$vuetify.theme.dark) {
       this.scrollStyle.bar.background = '#424242'
     }
